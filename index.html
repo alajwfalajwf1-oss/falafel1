@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>بيت الفلافل</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family:Arial;
+      background:#0f172a;
+      color:white;
+      direction:rtl;
+    }
+
+    header{
+      background:#1e293b;
+      text-align:center;
+      padding:25px;
+    }
+
+    .container{
+      display:flex;
+      gap:20px;
+      padding:20px;
+    }
+
+    .menu{
+      flex:2;
+    }
+
+    .cart{
+      flex:1;
+      background:#1e293b;
+      padding:15px;
+      border-radius:10px;
+      height:fit-content;
+    }
+
+    .item{
+      background:#1e293b;
+      margin:10px 0;
+      padding:12px;
+      border-radius:10px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    button{
+      background:#38bdf8;
+      border:none;
+      padding:7px 10px;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#0ea5e9;
+    }
+
+    .total{
+      margin-top:10px;
+      font-size:18px;
+      border-top:1px solid #334155;
+      padding-top:10px;
+    }
+
+    .clear{
+      margin-top:10px;
+      width:100%;
+      background:#ef4444;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>بيت الفلافل 🧆</h1>
+  <p>فلافل على أصولها… والباقي عليك 😏</p>
+</header>
+
+<div class="container">
+
+  <!-- MENU -->
+  <div class="menu">
+
+    <h2>🧆 الفلافل</h2>
+
+    <div class="item">
+      <span>صبة كل شي — 10 ريال</span>
+      <button onclick="addItem('صبة كل شي',10)">اطلب</button>
+    </div>
+
+    <div class="item">
+      <span>صبة سبيشل — 8 ريال</span>
+      <button onclick="addItem('صبة سبيشل',8)">اطلب</button>
+    </div>
+
+    <div class="item">
+      <span>صبة عادية — 6 ريال</span>
+      <button onclick="addItem('صبة عادية',6)">اطلب</button>
+    </div>
+
+    <h2>🥤 المشروبات</h2>
+
+    <div class="item">
+      <span>ماء — 1 ريال</span>
+      <button onclick="addItem('ماء',1)">اطلب</button>
+    </div>
+
+    <div class="item">
+      <span>بيبسي — 3 ريال</span>
+      <button onclick="addItem('بيبسي',3)">اطلب</button>
+    </div>
+
+    <div class="item">
+      <span>ميرندا — 3 ريال</span>
+      <button onclick="addItem('ميرندا',3)">اطلب</button>
+    </div>
+
+  </div>
+
+  <!-- CART -->
+  <div class="cart">
+    <h3>🛒 سلة الطلبات</h3>
+    <div id="cartItems">ما فيه طلبات</div>
+
+    <div class="total">
+      الإجمالي: <span id="total">0</span> ريال
+    </div>
+
+    <button class="clear" onclick="clearCart()">إفراغ السلة</button>
+  </div>
+
+</div>
+
+<script>
+  let cart = [];
+
+  function addItem(name, price){
+    cart.push({name, price});
+    renderCart();
+  }
+
+  function renderCart(){
+    let cartDiv = document.getElementById("cartItems");
+    let totalDiv = document.getElementById("total");
+
+    if(cart.length === 0){
+      cartDiv.innerHTML = "ما فيه طلبات";
+      totalDiv.innerText = "0";
+      return;
+    }
+
+    let html = "";
+    let total = 0;
+
+    cart.forEach((item, index)=>{
+      html += `
+        <div style="margin:5px 0;">
+          ${item.name} - ${item.price} ريال
+          <button onclick="removeItem(${index})">حذف</button>
+        </div>
+      `;
+      total += item.price;
+    });
+
+    cartDiv.innerHTML = html;
+    totalDiv.innerText = total;
+  }
+
+  function removeItem(index){
+    cart.splice(index,1);
+    renderCart();
+  }
+
+  function clearCart(){
+    cart = [];
+    renderCart();
+  }
+</script>
+
+</body>
+</html>
